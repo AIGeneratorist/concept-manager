@@ -1,11 +1,12 @@
 import {Concepts} from "@/db/db.js";
+import {errorToResponse} from "@/utils/utils.js";
 
 export const GET = async () => {
 	try {
 		const concepts = await Concepts.findAll();
 		return Response.json(concepts);
 	} catch (err) {
-		return Response.json({error: `Server error: ${err}`}, {status: 500});
+		return errorToResponse(err);
 	}
 };
 
@@ -19,6 +20,6 @@ export const POST = async req => {
 		const concept = await Concepts.create(body);
 		return Response.json(concept);
 	} catch (err) {
-		return Response.json({error: `Server error: ${err}`}, {status: 500});
+		return errorToResponse(err);
 	}
 };
