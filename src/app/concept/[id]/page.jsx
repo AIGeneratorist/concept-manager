@@ -1,0 +1,19 @@
+async function getConcept(id) {
+	const res = await fetch(`http://localhost:3000/api/concepts/${id}`);
+	if (!res.ok) {
+		throw new Error("Failed to fetch concept");
+	}
+	return res.json();
+}
+
+export default async function ConceptView({params}) {
+	const {id} = await params;
+	const concept = await getConcept(id);
+	return (
+		<>
+			<h1>View Concept</h1>
+			<p>{concept.name}</p>
+			<p>ID: {concept.conceptId}</p>
+		</>
+	);
+}

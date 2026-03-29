@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ConceptAddForm from "./concept-add-form.jsx";
 
 async function getConcepts() {
@@ -15,7 +16,9 @@ export default async function Home() {
 			<h1>Concept Manager</h1>
 			<ul>
 				{concepts.map(concept => (
-					<li key={concept.conceptId}>{concept.name}</li>
+					<li key={concept.conceptId}>
+						<Link href={`/concept/${concept.conceptId}`}>{concept.name}</Link>
+					</li>
 				))}
 			</ul>
 
