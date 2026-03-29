@@ -1,3 +1,5 @@
+import ConceptAddForm from "./concept-add-form.jsx";
+
 async function getConcepts() {
 	const res = await fetch("http://localhost:3000/api/concepts");
 	if (!res.ok) {
@@ -16,6 +18,9 @@ export default async function Home() {
 					<li key={concept.conceptId}>{concept.name}</li>
 				))}
 			</ul>
+
+			<h2>Add New Concept</h2>
+			<ConceptAddForm />
 		</>
 	);
 }
