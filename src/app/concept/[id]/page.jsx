@@ -12,8 +12,13 @@ export default async function ConceptView({params}) {
 	return (
 		<>
 			<h1>View Concept</h1>
+
 			<p>{concept.name}</p>
+
 			<p>ID: {concept.conceptId}</p>
+			<p>Category: {concept.category || <i>No category</i>}</p>
+			<p>Subcategory: {concept.subcategory || <i>No subcategory</i>}</p>
+			<p>Comments: {concept.comments || <i>No comments</i>}</p>
 		</>
 	);
 }
