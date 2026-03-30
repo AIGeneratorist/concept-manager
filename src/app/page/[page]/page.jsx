@@ -4,8 +4,8 @@ import SearchBox from "@/components/search-box.jsx";
 import ViewOptions from "@/components/view-options.jsx";
 import ConceptAddForm from "../../concept-add-form.jsx";
 
-async function getConcepts(page, {sort = "createdAtDesc"}) {
-	const res = await fetch(`http://localhost:3000/api/concepts?page=${page}&sort=${sort}`);
+async function getConcepts(page, {sort = "createdAtDesc", limit = 25}) {
+	const res = await fetch(`http://localhost:3000/api/concepts?page=${page}&sort=${sort}&limit=${limit}`);
 	if (!res.ok) {
 		throw new Error("Failed to fetch concepts");
 	}
@@ -14,11 +14,12 @@ async function getConcepts(page, {sort = "createdAtDesc"}) {
 
 export default async function ConceptsPageView({params, searchParams}) {
 	const {page} = await params;
-	const {sort} = await searchParams;
+	const {sort, limit} = await searchParams;
 
 	const parsedPage = parseInt(page);
+	const parsedLimit = limit && parseInt(limit);
 
-	const res = await getConcepts(parsedPage, {sort});
+	const res = await getConcepts(parsedPage, {sort, limit: parsedLimit});
 	const concepts = res.results;
 	const count = res.count;
 
@@ -34,10 +35,10 @@ export default async function ConceptsPageView({params, searchParams}) {
 					</li>
 				))}
 			</ul>
-			<Paginator page={parsedPage} count={count} prefix="/" />
+			<Paginator page={parsedPage} count={count} limit={parsedLimit} prefix="/" />
 
 			<h2>View Options</h2>
-			<ViewOptions sort={sort} prefix="/" />
+			<ViewOptions sort={sort} limit={parsedLimit} prefix="/" />
 
 			<h2>Add New Concept</h2>
 			<ConceptAddForm />
