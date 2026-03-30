@@ -1,3 +1,5 @@
+import ConceptDeleteContainer from "./concept-delete-container.jsx";
+
 async function getConcept(id) {
 	const res = await fetch(`http://localhost:3000/api/concepts/${id}`);
 	if (!res.ok) {
@@ -19,6 +21,9 @@ export default async function ConceptView({params}) {
 			<p>Category: {concept.category || <i>No category</i>}</p>
 			<p>Subcategory: {concept.subcategory || <i>No subcategory</i>}</p>
 			<p>Comments: {concept.comments || <i>No comments</i>}</p>
+
+			<h2>Manage Concept</h2>
+			<ConceptDeleteContainer conceptId={concept.conceptId} />
 		</>
 	);
 }
