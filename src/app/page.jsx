@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SearchBox from "@/components/search-box.jsx";
 import ConceptAddForm from "./concept-add-form.jsx";
 
 async function getConcepts() {
@@ -14,6 +15,8 @@ export default async function Home() {
 	return (
 		<>
 			<h1>Concept Manager</h1>
+			<SearchBox />
+
 			<ul>
 				{concepts.map(concept => (
 					<li key={concept.conceptId}>
