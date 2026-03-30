@@ -26,7 +26,7 @@ export default async function Home({searchParams}) {
 			<h1>Concept Manager</h1>
 			<SearchBox />
 
-			<ul>
+			<ul className="concept-list">
 				{concepts.map(concept => (
 					<li key={concept.conceptId}>
 						<Link href={`/concept/${concept.conceptId}`}>{concept.name}</Link>

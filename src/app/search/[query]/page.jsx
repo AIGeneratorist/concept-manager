@@ -29,7 +29,7 @@ export default async function ConceptSearch({params, searchParams}) {
 			<h1>Search: {parsedQuery}</h1>
 			<SearchBox query={parsedQuery} />
 
-			<ul>
+			<ul className="concept-list">
 				{concepts.map(concept => (
 					<li key={concept.conceptId}>
 						<Link href={`/concept/${concept.conceptId}`}>{concept.name}</Link>
