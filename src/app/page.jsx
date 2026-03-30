@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Paginator from "@/components/paginator.jsx";
 import SearchBox from "@/components/search-box.jsx";
 import ConceptAddForm from "./concept-add-form.jsx";
 
@@ -11,7 +12,10 @@ async function getConcepts() {
 }
 
 export default async function Home() {
-	const concepts = await getConcepts();
+	const res = await getConcepts();
+	const concepts = res.results;
+	const count = res.count;
+
 	return (
 		<>
 			<h1>Concept Manager</h1>
@@ -24,6 +28,7 @@ export default async function Home() {
 					</li>
 				))}
 			</ul>
+			<Paginator count={count} prefix="/" />
 
 			<h2>Add New Concept</h2>
 			<ConceptAddForm />
