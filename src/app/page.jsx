@@ -1,18 +1,21 @@
 import Link from "next/link";
 import Paginator from "@/components/paginator.jsx";
 import SearchBox from "@/components/search-box.jsx";
+import ViewOptions from "@/components/view-options.jsx";
 import ConceptAddForm from "./concept-add-form.jsx";
 
-async function getConcepts() {
-	const res = await fetch("http://localhost:3000/api/concepts");
+async function getConcepts({sort = "createdAtDesc"}) {
+	const res = await fetch(`http://localhost:3000/api/concepts?sort=${sort}`);
 	if (!res.ok) {
 		throw new Error("Failed to fetch concepts");
 	}
 	return res.json();
 }
 
-export default async function Home() {
-	const res = await getConcepts();
+export default async function Home({searchParams}) {
+	const {sort} = await searchParams;
+
+	const res = await getConcepts({sort});
 	const concepts = res.results;
 	const count = res.count;
 
@@ -29,6 +32,9 @@ export default async function Home() {
 				))}
 			</ul>
 			<Paginator count={count} prefix="/" />
+
+			<h2>View Options</h2>
+			<ViewOptions sort={sort} prefix="/" />
 
 			<h2>Add New Concept</h2>
 			<ConceptAddForm />
