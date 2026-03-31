@@ -3,6 +3,13 @@ import SearchBox from "@/components/search-box.jsx";
 import ViewOptions from "@/components/view-options.jsx";
 import ConceptListItem from "../../../../concept-list-item.jsx";
 
+const sorts = [
+	{name: "Name (A-Z)", value: "nameAsc"},
+	{name: "Name (Z-A)", value: "nameDesc"},
+	{name: "Newest", value: "createdAtDesc"},
+	{name: "Oldest", value: "createdAtAsc"}
+];
+
 async function searchConcepts(query, page, {sort = "createdAtDesc", limit = 25}) {
 	const res = await fetch(`http://localhost:3000/api/concepts/search/${encodeURIComponent(query)}` +
 		`?page=${page}&sort=${sort}&limit=${limit}`);
@@ -38,7 +45,7 @@ export default async function ConceptSearchPageView({params, searchParams}) {
 			<Paginator page={parsedPage} count={count} limit={parsedLimit} prefix={prefix} />
 
 			<h2>View Options</h2>
-			<ViewOptions sort={sort} limit={parsedLimit} prefix={prefix} />
+			<ViewOptions sorts={sorts} sort={sort} limit={parsedLimit} prefix={prefix} />
 		</>
 	);
 }
