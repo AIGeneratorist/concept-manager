@@ -1,3 +1,5 @@
+import {DatabaseError, ForeignKeyConstraintError} from "sequelize";
+
 export function parseQueryParams(req, model) {
 	const rawPage = req.nextUrl.searchParams.get("page");
 	let page;
@@ -55,5 +57,11 @@ export function parseQueryParams(req, model) {
 }
 
 export function errorToResponse(err) {
+	if (err instanceof ForeignKeyConstraintError) {
+		return Response.json({error: `Foreign key constraint error: ${err}`}, {status: 400});
+	}
+	if (err instanceof DatabaseError && err.message.startsWith("invalid input syntax")) {
+		return Response.json({error: `Invalid field value: ${err}`}, {status: 400});
+	}
 	return Response.json({error: `Server error: ${err}`}, {status: 500});
 }
