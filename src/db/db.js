@@ -29,6 +29,27 @@ export const Authors = sequelize.define("authors", {
 	}
 });
 
+export const Items = sequelize.define("items", {
+	itemId: {
+		type: Sequelize.INTEGER,
+		primaryKey: true,
+		autoIncrement: true,
+		field: "item_id"
+	},
+	name: {
+		type: Sequelize.STRING,
+		allowNull: false,
+		defaultValue: "(Unknown name)"
+	},
+	authorId: {
+		type: Sequelize.INTEGER,
+		field: "author_id"
+	},
+	comments: {
+		type: Sequelize.STRING
+	}
+});
+
 export const Concepts = sequelize.define("concepts", {
 	conceptId: {
 		type: Sequelize.INTEGER,
@@ -51,5 +72,8 @@ export const Concepts = sequelize.define("concepts", {
 		type: Sequelize.STRING
 	}
 });
+
+Authors.hasMany(Items, {foreignKey: "authorId", onDelete: "SET NULL"});
+Items.belongsTo(Authors, {foreignKey: "authorId", onDelete: "SET NULL"});
 
 await sequelize.sync();
