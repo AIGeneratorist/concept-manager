@@ -1,7 +1,7 @@
-import Link from "next/link";
 import Paginator from "@/components/paginator.jsx";
 import SearchBox from "@/components/search-box.jsx";
 import ViewOptions from "@/components/view-options.jsx";
+import ConceptListItem from "../../concept-list-item.jsx";
 
 async function searchConcepts(query, {sort = "createdAtDesc", limit = 25}) {
 	const res = await fetch(`http://localhost:3000/api/concepts/search/${encodeURIComponent(query)}` +
@@ -31,9 +31,7 @@ export default async function ConceptSearch({params, searchParams}) {
 
 			<ul className="concept-list">
 				{concepts.map(concept => (
-					<li key={concept.conceptId}>
-						<Link href={`/concept/${concept.conceptId}`}>{concept.name}</Link>
-					</li>
+					<ConceptListItem concept={concept} key={concept.conceptId} />
 				))}
 			</ul>
 			<Paginator count={count} limit={parsedLimit} prefix={prefix} />
