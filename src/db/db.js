@@ -12,6 +12,23 @@ export const sequelize = new Sequelize.Sequelize({
 	password: config.postgresPassword
 });
 
+export const Authors = sequelize.define("authors", {
+	authorId: {
+		type: Sequelize.INTEGER,
+		primaryKey: true,
+		autoIncrement: true,
+		field: "author_id"
+	},
+	name: {
+		type: Sequelize.STRING,
+		allowNull: false,
+		defaultValue: "(Unknown name)"
+	},
+	comments: {
+		type: Sequelize.STRING
+	}
+});
+
 export const Concepts = sequelize.define("concepts", {
 	conceptId: {
 		type: Sequelize.INTEGER,
