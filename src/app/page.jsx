@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Paginator from "@/components/paginator.jsx";
 import SearchBox from "@/components/search-box.jsx";
 import ViewOptions from "@/components/view-options.jsx";
@@ -32,6 +33,8 @@ export default async function Home({searchParams}) {
 		<>
 			<h1>Concept Manager</h1>
 			<SearchBox />
+
+			<p>You can view authors <Link href="/authors">here</Link>.</p>
 
 			<ul className="concept-list">
 				{concepts.map(concept => (

@@ -1,0 +1,43 @@
+import Paginator from "@/components/paginator.jsx";
+import ViewOptions from "@/components/view-options.jsx";
+import AuthorListItem from "./author-list-item.jsx";
+
+const sorts = [
+	{name: "Name (A-Z)", value: "nameAsc"},
+	{name: "Name (Z-A)", value: "nameDesc"},
+	{name: "Newest", value: "createdAtDesc"},
+	{name: "Oldest", value: "createdAtAsc"}
+];
+
+async function getAuthors({sort = "createdAtDesc", limit = 25}) {
+	const res = await fetch(`http://localhost:3000/api/authors?sort=${sort}&limit=${limit}`);
+	if (!res.ok) {
+		throw new Error("Failed to fetch authors");
+	}
+	return res.json();
+}
+
+export default async function Authors({searchParams}) {
+	const {sort, limit} = await searchParams;
+
+	const parsedLimit = limit && parseInt(limit);
+
+	const res = await getAuthors({sort, limit: parsedLimit});
+	const authors = res.results;
+	const count = res.count;
+
+	return (
+		<>
+			<h1>Authors</h1>
+			<ul className="author-list">
+				{authors.map(author => (
+					<AuthorListItem author={author} key={author.authorId} />
+				))}
+			</ul>
+			<Paginator count={count} limit={parsedLimit} prefix="/authors" />
+
+			<h2>View Options</h2>
+			<ViewOptions sorts={sorts} sort={sort} limit={parsedLimit} prefix="/authors" />
+		</>
+	);
+}
