@@ -1,5 +1,6 @@
 import Paginator from "@/components/paginator.jsx";
 import ViewOptions from "@/components/view-options.jsx";
+import AuthorAddForm from "../../author-add-form.jsx";
 import AuthorListItem from "../../author-list-item.jsx";
 
 const sorts = [
@@ -40,6 +41,9 @@ export default async function AuthorsPageView({params, searchParams}) {
 
 			<h2>View Options</h2>
 			<ViewOptions sorts={sorts} sort={sort} limit={parsedLimit} prefix="/authors" />
+
+			<h2>Add New Author</h2>
+			<AuthorAddForm />
 		</>
 	);
 }
