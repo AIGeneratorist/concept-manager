@@ -34,7 +34,10 @@ export default async function Home({searchParams}) {
 			<h1>Concept Manager</h1>
 			<SearchBox />
 
-			<p>You can view authors <Link href="/authors">here</Link>.</p>
+			<p>
+				You can view authors <Link href="/authors">here</Link> and
+				items <Link href="/items">here</Link>.
+			</p>
 
 			<ul className="concept-list">
 				{concepts.map(concept => (
