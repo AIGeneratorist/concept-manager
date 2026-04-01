@@ -73,7 +73,33 @@ export const Concepts = sequelize.define("concepts", {
 	}
 });
 
+export const ItemsConcepts = sequelize.define("items_concepts", {
+	itemId: {
+		type: Sequelize.INTEGER,
+		primaryKey: true,
+		field: "item_id"
+	},
+	conceptId: {
+		type: Sequelize.INTEGER,
+		primaryKey: true,
+		field: "concept_id"
+	},
+	value: {
+		type: Sequelize.STRING
+	},
+	verifiedAt: {
+		type: Sequelize.DATE,
+		field: "verified_at"
+	},
+	comments: {
+		type: Sequelize.STRING
+	}
+});
+
 Authors.hasMany(Items, {foreignKey: "authorId", onDelete: "SET NULL"});
 Items.belongsTo(Authors, {foreignKey: "authorId", onDelete: "SET NULL"});
+
+Items.belongsToMany(Concepts, {through: ItemsConcepts, foreignKey: "itemId"});
+Concepts.belongsToMany(Items, {through: ItemsConcepts, foreignKey: "conceptId"});
 
 await sequelize.sync();
