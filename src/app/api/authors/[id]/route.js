@@ -1,4 +1,4 @@
-import {Authors} from "@/db/db.js";
+import {Authors, Items} from "@/db/db.js";
 import {errorToResponse} from "@/utils/utils.js";
 
 export const GET = async (req, {params}) => {
@@ -9,7 +9,13 @@ export const GET = async (req, {params}) => {
 	}
 
 	try {
-		const author = await Authors.findByPk(parsedId);
+		const author = await Authors.findByPk(parsedId, {
+			include: {
+				model: Items,
+				order: [["createdAt", "DESC"]],
+				separate: true
+			}
+		});
 		if (!author) {
 			return Response.json({error: "Author not found"}, {status: 404});
 		}

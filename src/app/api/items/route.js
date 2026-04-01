@@ -1,4 +1,4 @@
-import {Items} from "@/db/db.js";
+import {Authors, Items} from "@/db/db.js";
 import {errorToResponse, parseQueryParams} from "@/utils/utils.js";
 
 export const GET = async req => {
@@ -8,7 +8,10 @@ export const GET = async req => {
 	}
 
 	try {
-		const {rows, count} = await Items.findAndCountAll(parseRes.data);
+		const {rows, count} = await Items.findAndCountAll({
+			...parseRes.data,
+			include: Authors
+		});
 		return Response.json({results: rows, count});
 	} catch (err) {
 		return errorToResponse(err);

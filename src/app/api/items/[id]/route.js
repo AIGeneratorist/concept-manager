@@ -1,4 +1,4 @@
-import {Items} from "@/db/db.js";
+import {Authors, Items} from "@/db/db.js";
 import {errorToResponse} from "@/utils/utils.js";
 
 export const GET = async (req, {params}) => {
@@ -9,7 +9,7 @@ export const GET = async (req, {params}) => {
 	}
 
 	try {
-		const item = await Items.findByPk(parsedId);
+		const item = await Items.findByPk(parsedId, {include: Authors});
 		if (!item) {
 			return Response.json({error: "Item not found"}, {status: 404});
 		}
