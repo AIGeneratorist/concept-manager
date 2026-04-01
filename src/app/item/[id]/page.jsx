@@ -1,0 +1,22 @@
+async function getItem(id) {
+	const res = await fetch(`http://localhost:3000/api/items/${id}`);
+	if (!res.ok) {
+		throw new Error("Failed to fetch item");
+	}
+	return res.json();
+}
+
+export default async function ItemView({params}) {
+	const {id} = await params;
+	const item = await getItem(id);
+	return (
+		<>
+			<h1>View Item</h1>
+
+			<p>{item.name}</p>
+
+			<p>ID: {item.itemId}</p>
+			<p>Comments: {item.comments || <i>No comments</i>}</p>
+		</>
+	);
+}
