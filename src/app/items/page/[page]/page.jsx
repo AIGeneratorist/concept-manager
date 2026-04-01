@@ -1,5 +1,6 @@
 import Paginator from "@/components/paginator.jsx";
 import ViewOptions from "@/components/view-options.jsx";
+import ItemAddForm from "../../item-add-form.jsx";
 import ItemListItem from "../../item-list-item.jsx";
 
 const sorts = [
@@ -40,6 +41,9 @@ export default async function ItemsPageView({params, searchParams}) {
 
 			<h2>View Options</h2>
 			<ViewOptions sorts={sorts} sort={sort} limit={parsedLimit} prefix="/items" />
+
+			<h2>Add New Item</h2>
+			<ItemAddForm />
 		</>
 	);
 }
