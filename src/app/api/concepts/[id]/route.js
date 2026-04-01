@@ -1,4 +1,4 @@
-import {Concepts} from "@/db/db.js";
+import {Authors, Concepts, Items} from "@/db/db.js";
 import {errorToResponse} from "@/utils/utils.js";
 
 export const GET = async (req, {params}) => {
@@ -9,10 +9,15 @@ export const GET = async (req, {params}) => {
 	}
 
 	try {
-		const concept = await Concepts.findByPk(parsedId);
+		const concept = await Concepts.findByPk(parsedId, {
+			include: {model: Items, include: Authors}
+		});
 		if (!concept) {
 			return Response.json({error: "Concept not found"}, {status: 404});
 		}
+
+		concept.items.sort((a, b) => b.itemId - a.itemId);
+
 		return Response.json(concept);
 	} catch (err) {
 		return errorToResponse(err);
