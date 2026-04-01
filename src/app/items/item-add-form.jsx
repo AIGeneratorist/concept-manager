@@ -5,6 +5,7 @@ import {useState} from "react";
 export default function ItemAddForm() {
 	const [inputData, setInputData] = useState({
 		name: "",
+		authorId: "",
 		comments: ""
 	});
 
@@ -18,6 +19,7 @@ export default function ItemAddForm() {
 			},
 			body: JSON.stringify({
 				...inputData,
+				authorId: inputData.authorId ? parseInt(inputData.authorId) : null,
 				comments: inputData.comments || null
 			})
 		});
@@ -28,6 +30,7 @@ export default function ItemAddForm() {
 
 		setInputData({
 			name: "",
+			authorId: "",
 			comments: ""
 		});
 	}
@@ -42,6 +45,15 @@ export default function ItemAddForm() {
 				autoComplete="off"
 				id="input-name"
 				onChange={ev => setInputData({...inputData, name: ev.target.value})}
+			/><br />
+
+			<label htmlFor="input-author-id">Author ID:</label>{" "}
+			<input
+				type="number"
+				name="authorId"
+				value={inputData.authorId}
+				id="input-author-id"
+				onChange={ev => setInputData({...inputData, authorId: ev.target.value})}
 			/><br />
 
 			<label htmlFor="ta-comments">Comments:</label>{" "}

@@ -1,3 +1,5 @@
+import ItemListItem from "../../items/item-list-item.jsx";
+
 async function getAuthor(id) {
 	const res = await fetch(`http://localhost:3000/api/authors/${id}`);
 	if (!res.ok) {
@@ -17,6 +19,13 @@ export default async function AuthorView({params}) {
 
 			<p>ID: {author.authorId}</p>
 			<p>Comments: {author.comments || <i>No comments</i>}</p>
+
+			<h2>Items</h2>
+			<ul className="item-list">
+				{author.items.map(item => (
+					<ItemListItem item={item} author={author} key={item.itemId} />
+				))}
+			</ul>
 		</>
 	);
 }

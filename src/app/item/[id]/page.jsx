@@ -16,6 +16,7 @@ export default async function ItemView({params}) {
 			<p>{item.name}</p>
 
 			<p>ID: {item.itemId}</p>
+			<p>Author: {item.author?.name || <i>No author</i>}</p>
 			<p>Comments: {item.comments || <i>No comments</i>}</p>
 		</>
 	);
