@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import {getDateInputValue} from "@/utils/client-utils.js";
 
 export default function ICAssociationItemAddForm({conceptId}) {
 	const [inputData, setInputData] = useState({
@@ -59,12 +60,20 @@ export default function ICAssociationItemAddForm({conceptId}) {
 
 			<label htmlFor="input-verified-at">Verified Date:</label>{" "}
 			<input
-				type="date"
+				type="datetime-local"
 				name="verifiedAt"
-				value={inputData.verifiedAt}
+				value={inputData.verifiedAt && getDateInputValue(inputData.verifiedAt)}
+				step="1"
 				id="input-verified-at"
 				onChange={ev => setInputData({...inputData, verifiedAt: ev.target.value})}
-			/><br />
+			/>
+			<button
+				type="button"
+				onClick={() => setInputData({...inputData, verifiedAt: new Date().toISOString()})}
+			>
+				Now
+			</button>
+			<br />
 
 			<label htmlFor="ta-comments">Comments:</label>{" "}
 			<textarea

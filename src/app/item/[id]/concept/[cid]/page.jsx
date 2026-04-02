@@ -21,7 +21,10 @@ export default async function ICAssociationRowView({params}) {
 			<p>Item: {item.name}</p>
 			<p>Concept: {concept.name}</p>
 			<p>Value: {associationRow.value || <i>No value</i>}</p>
-			<p>Verified Date: {associationRow.verifiedAt || <i>No verified date</i>}</p>
+			<p>
+				Verified Date:{" "}
+				{associationRow.verifiedAt ? new Date(associationRow.verifiedAt).toString() : <i>No verified date</i>}
+			</p>
 			<p>Comments: {associationRow.comments || <i>No comments</i>}</p>
 		</>
 	);

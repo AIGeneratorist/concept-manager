@@ -17,7 +17,9 @@ export default function ConceptListItem({concept}) {
 				<ul className="concept-props">
 					Association:{" "}
 					{associationData.value && <li>Value: {associationData.value}</li>}
-					{associationData.verifiedAt && <li>Verified</li>}
+					{associationData.verifiedAt && (
+						<li>Verified: {new Date(associationData.verifiedAt).toLocaleDateString()}</li>
+					)}
 					{associationData.comments && <li>Comments: {associationCommentStr}</li>}
 				</ul>
 			);
