@@ -1,4 +1,5 @@
 import ConceptListItem from "../../concept-list-item.jsx";
+import ICAssociationConceptAddForm from "./ic-association-concept-add-form.jsx";
 
 async function getItem(id) {
 	const res = await fetch(`http://localhost:3000/api/items/${id}`);
@@ -27,6 +28,9 @@ export default async function ItemView({params}) {
 					<ConceptListItem concept={concept} key={concept.conceptId} />
 				))}
 			</ul>
+
+			<h3>Add Concept</h3>
+			<ICAssociationConceptAddForm itemId={item.itemId} />
 		</>
 	);
 }

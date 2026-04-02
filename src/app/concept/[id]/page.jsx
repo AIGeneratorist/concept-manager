@@ -1,5 +1,6 @@
 import ItemListItem from "../../items/item-list-item.jsx";
 import ConceptDeleteContainer from "./concept-delete-container.jsx";
+import ICAssociationItemAddForm from "./ic-association-item-add-form.jsx";
 
 async function getConcept(id) {
 	const res = await fetch(`http://localhost:3000/api/concepts/${id}`);
@@ -29,6 +30,9 @@ export default async function ConceptView({params}) {
 					<ItemListItem item={item} key={item.itemId} />
 				))}
 			</ul>
+
+			<h3>Add Item</h3>
+			<ICAssociationItemAddForm conceptId={concept.conceptId} />
 
 			<h2>Manage Concept</h2>
 			<ConceptDeleteContainer conceptId={concept.conceptId} />
