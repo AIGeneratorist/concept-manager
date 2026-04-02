@@ -5,6 +5,22 @@ export default function ItemListItem({item, author}) {
 		`${item.comments.slice(0, 50)}...` :
 		item.comments;
 
+	const associationData = item.items_concepts;
+	let associationElem;
+	if (associationData && (associationData.value || associationData.verifiedAt || associationData.comments)) {
+		const associationCommentStr = associationData.comments && associationData.comments.length > 50 ?
+			`${associationData.comments.slice(0, 50)}...` :
+			associationData.comments;
+		associationElem = (
+			<ul className="item-props">
+				Association:{" "}
+				{associationData.value && <li>Value: {associationData.value}</li>}
+				{associationData.verifiedAt && <li>Verified</li>}
+				{associationData.comments && <li>Comments: {associationCommentStr}</li>}
+			</ul>
+		);
+	}
+
 	return (
 		<li className="item-list-item">
 			<div className="item-name">
@@ -14,6 +30,7 @@ export default function ItemListItem({item, author}) {
 				<li>Author: {author?.name || item.author?.name || <i>N/A</i>}</li>
 				{item.comments && <li>Comments: {commentStr}</li>}
 			</ul>
+			{associationElem}
 		</li>
 	);
 }

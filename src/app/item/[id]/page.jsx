@@ -1,3 +1,5 @@
+import ConceptListItem from "../../concept-list-item.jsx";
+
 async function getItem(id) {
 	const res = await fetch(`http://localhost:3000/api/items/${id}`);
 	if (!res.ok) {
@@ -18,6 +20,13 @@ export default async function ItemView({params}) {
 			<p>ID: {item.itemId}</p>
 			<p>Author: {item.author?.name || <i>No author</i>}</p>
 			<p>Comments: {item.comments || <i>No comments</i>}</p>
+
+			<h2>Concepts</h2>
+			<ul className="concept-list">
+				{item.concepts.map(concept => (
+					<ConceptListItem concept={concept} key={concept.conceptId} />
+				))}
+			</ul>
 		</>
 	);
 }

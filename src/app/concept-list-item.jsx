@@ -5,6 +5,22 @@ export default function ConceptListItem({concept}) {
 		`${concept.comments.slice(0, 50)}...` :
 		concept.comments;
 
+	const associationData = concept.items_concepts;
+	let associationElem;
+	if (associationData && (associationData.value || associationData.verifiedAt || associationData.comments)) {
+		const associationCommentStr = associationData.comments && associationData.comments.length > 50 ?
+			`${associationData.comments.slice(0, 50)}...` :
+			associationData.comments;
+		associationElem = (
+			<ul className="concept-props">
+				Association:{" "}
+				{associationData.value && <li>Value: {associationData.value}</li>}
+				{associationData.verifiedAt && <li>Verified</li>}
+				{associationData.comments && <li>Comments: {associationCommentStr}</li>}
+			</ul>
+		);
+	}
+
 	return (
 		<li className="concept-list-item">
 			<div className="concept-name">
@@ -15,6 +31,7 @@ export default function ConceptListItem({concept}) {
 				{concept.subcategory && <li>Subcategory: {concept.subcategory}</li>}
 				{concept.comments && <li>Comments: {commentStr}</li>}
 			</ul>
+			{associationElem}
 		</li>
 	);
 }
