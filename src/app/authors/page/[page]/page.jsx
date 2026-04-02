@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Paginator from "@/components/paginator.jsx";
 import ViewOptions from "@/components/view-options.jsx";
 import AuthorAddForm from "../../author-add-form.jsx";
@@ -31,6 +32,8 @@ export default async function AuthorsPageView({params, searchParams}) {
 
 	return (
 		<>
+			<div><Link href="/">&larr; Back</Link></div>
+
 			<h1>Authors</h1>
 			<ul className="author-list">
 				{authors.map(author => (

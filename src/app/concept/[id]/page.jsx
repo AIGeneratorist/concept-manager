@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ItemListItem from "../../items/item-list-item.jsx";
 import ConceptDeleteContainer from "./concept-delete-container.jsx";
 import ConceptEditContainer from "./concept-edit-container.jsx";
@@ -16,6 +17,8 @@ export default async function ConceptView({params}) {
 	const concept = await getConcept(id);
 	return (
 		<>
+			<div><Link href="/">&larr; Back</Link></div>
+
 			<h1>View Concept</h1>
 
 			<p>{concept.name}</p>

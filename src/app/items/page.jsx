@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Paginator from "@/components/paginator.jsx";
 import ViewOptions from "@/components/view-options.jsx";
 import ItemAddForm from "./item-add-form.jsx";
@@ -29,6 +30,8 @@ export default async function Items({searchParams}) {
 
 	return (
 		<>
+			<div><Link href="/">&larr; Back</Link></div>
+
 			<h1>Items</h1>
 			<ul className="item-list">
 				{items.map(item => (

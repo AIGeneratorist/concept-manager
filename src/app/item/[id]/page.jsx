@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ConceptListItem from "../../concept-list-item.jsx";
 import ICAssociationConceptAddForm from "./ic-association-concept-add-form.jsx";
 
@@ -14,6 +15,8 @@ export default async function ItemView({params}) {
 	const item = await getItem(id);
 	return (
 		<>
+			<div><Link href="/items">&larr; Back</Link></div>
+
 			<h1>View Item</h1>
 
 			<p>{item.name}</p>

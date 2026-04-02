@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ItemListItem from "../../items/item-list-item.jsx";
 
 async function getAuthor(id) {
@@ -13,6 +14,8 @@ export default async function AuthorView({params}) {
 	const author = await getAuthor(id);
 	return (
 		<>
+			<div><Link href="/authors">&larr; Back</Link></div>
+
 			<h1>View Author</h1>
 
 			<p>{author.name}</p>

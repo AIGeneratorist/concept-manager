@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 async function getICAssociationRow(itemId, conceptId) {
 	const res = await fetch(`http://localhost:3000/api/items/${itemId}/concepts/${conceptId}`);
 	if (!res.ok) {
@@ -16,6 +18,8 @@ export default async function ICAssociationRowView({params}) {
 
 	return (
 		<>
+			<div><Link href={`/item/${id}`}>&larr; Back</Link></div>
+
 			<h1>View Association Row</h1>
 
 			<p>Item: {item.name}</p>
