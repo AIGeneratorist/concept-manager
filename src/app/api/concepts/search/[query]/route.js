@@ -1,40 +1,6 @@
 import Sequelize from "sequelize";
 import {Concepts} from "@/db/db.js";
-import {errorToResponse, parseQueryParams} from "@/utils/utils.js";
-
-function parseSearchQuery(query, model) {
-	const attributes = model.getAttributes();
-
-	const filters = {};
-	const defaultFilterWords = [];
-
-	const queryRegex = /(\w+):(?:"(.+?)"|(\S+))|(\S+)/g;
-	let match;
-	while (match = queryRegex.exec(query)) { // eslint-disable-line no-cond-assign
-		const operator = match[1];
-		if (operator) {
-			const foundAttribute = attributes[operator];
-			if (foundAttribute) {
-				if (match[3] == "null") {
-					filters[operator] = {[Sequelize.Op.is]: null};
-				} else {
-					const keywords = match[2] || match[3];
-					if (foundAttribute.type instanceof Sequelize.INTEGER) {
-						filters[operator] = parseInt(keywords);
-					} else if (foundAttribute.type instanceof Sequelize.STRING) {
-						filters[operator] = {
-							[Sequelize.Op.iLike]: `%${keywords.replace(/([%_])/g, "\\$1")}%`
-						};
-					}
-				}
-			}
-		} else {
-			defaultFilterWords.push(match[4].replace(/([%_])/g, "\\$1"));
-		}
-	}
-
-	return {filters, defaultFilterWords};
-}
+import {errorToResponse, parseQueryParams, parseSearchQuery} from "@/utils/utils.js";
 
 export const GET = async (req, {params}) => {
 	const {query} = await params;
