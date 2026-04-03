@@ -2,6 +2,7 @@
 
 import {useRouter} from "next/navigation";
 import {useState} from "react";
+import {toast} from "react-toastify";
 import {deleteConcept} from "@/db/concepts.js";
 
 export default function ConceptDeleteContainer({conceptId}) {
@@ -11,10 +12,10 @@ export default function ConceptDeleteContainer({conceptId}) {
 	async function handleDelete() {
 		const dbRes = await deleteConcept(conceptId);
 		if (dbRes.error) {
-			throw new Error("Failed to delete concept");
+			toast.error("Failed to delete concept");
+		} else {
+			router.back();
 		}
-
-		router.back();
 	}
 
 	return (

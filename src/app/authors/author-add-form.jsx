@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import {toast} from "react-toastify";
 import {addAuthorFromClient} from "@/db/authors.js";
 
 export default function AuthorAddForm() {
@@ -12,19 +13,27 @@ export default function AuthorAddForm() {
 	async function handleSubmit(ev) {
 		ev.preventDefault();
 
+		if (!inputData.name) {
+			toast.error("Name cannot be empty");
+			return;
+		}
+
 		const dbRes = await addAuthorFromClient({
 			...inputData,
 			comments: inputData.comments || null
 		});
 
 		if (dbRes.error) {
-			throw new Error("Failed to add author");
+			toast.error("Failed to add author");
+			return;
 		}
 
 		setInputData({
 			name: "",
 			comments: ""
 		});
+
+		toast.success("Author added successfully");
 	}
 
 	return (

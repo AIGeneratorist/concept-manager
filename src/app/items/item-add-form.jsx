@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import {toast} from "react-toastify";
 import {addItemFromClient} from "@/db/items.js";
 
 export default function ItemAddForm() {
@@ -13,6 +14,11 @@ export default function ItemAddForm() {
 	async function handleSubmit(ev) {
 		ev.preventDefault();
 
+		if (!inputData.name) {
+			toast.error("Name cannot be empty");
+			return;
+		}
+
 		const dbRes = await addItemFromClient({
 			...inputData,
 			authorId: inputData.authorId ? parseInt(inputData.authorId) : null,
@@ -20,7 +26,8 @@ export default function ItemAddForm() {
 		});
 
 		if (dbRes.error) {
-			throw new Error("Failed to add item");
+			toast.error("Failed to add item");
+			return;
 		}
 
 		setInputData({
@@ -28,6 +35,8 @@ export default function ItemAddForm() {
 			authorId: "",
 			comments: ""
 		});
+
+		toast.success("Item added successfully");
 	}
 
 	return (

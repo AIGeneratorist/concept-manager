@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import {toast} from "react-toastify";
 import {getOrAddICAssociationRowFromClient} from "@/db/items-concepts.js";
 import {getDateInputValue} from "@/utils/client-utils.js";
 
@@ -15,6 +16,11 @@ export default function ICAssociationConceptAddForm({itemId}) {
 	async function handleSubmit(ev) {
 		ev.preventDefault();
 
+		if (!inputData.conceptId) {
+			toast.error("Concept ID cannot be empty");
+			return;
+		}
+
 		const dbRes = await getOrAddICAssociationRowFromClient(itemId, inputData.conceptId, {
 			value: inputData.value || null,
 			verifiedAt: inputData.verifiedAt || null,
@@ -22,7 +28,8 @@ export default function ICAssociationConceptAddForm({itemId}) {
 		});
 
 		if (dbRes.error) {
-			throw new Error("Failed to add items-concepts association row");
+			toast.error("Failed to add items-concepts association row");
+			return;
 		}
 
 		setInputData({
@@ -31,6 +38,8 @@ export default function ICAssociationConceptAddForm({itemId}) {
 			verifiedAt: "",
 			comments: ""
 		});
+
+		toast.success("Items-concepts association row added successfully");
 	}
 
 	return (

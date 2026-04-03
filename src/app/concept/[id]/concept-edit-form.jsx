@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import {toast} from "react-toastify";
 import {updateConcept} from "@/db/concepts.js";
 
 export default function ConceptEditForm({concept}) {
@@ -14,6 +15,11 @@ export default function ConceptEditForm({concept}) {
 	async function handleSubmit(ev) {
 		ev.preventDefault();
 
+		if (!inputData.name) {
+			toast.error("Name cannot be empty");
+			return;
+		}
+
 		const dbRes = await updateConcept(concept.conceptId, {
 			...inputData,
 			category: inputData.category || null,
@@ -22,7 +28,9 @@ export default function ConceptEditForm({concept}) {
 		});
 
 		if (dbRes.error) {
-			throw new Error("Failed to edit concept");
+			toast.error("Failed to edit concept");
+		} else {
+			toast.success("Concept edited successfully");
 		}
 	}
 

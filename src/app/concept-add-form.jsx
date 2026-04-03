@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import {toast} from "react-toastify";
 import {addConceptFromClient} from "@/db/concepts.js";
 
 export default function ConceptAddForm() {
@@ -14,6 +15,11 @@ export default function ConceptAddForm() {
 	async function handleSubmit(ev) {
 		ev.preventDefault();
 
+		if (!inputData.name) {
+			toast.error("Name cannot be empty");
+			return;
+		}
+
 		const dbRes = await addConceptFromClient({
 			...inputData,
 			category: inputData.category || null,
@@ -22,7 +28,8 @@ export default function ConceptAddForm() {
 		});
 
 		if (dbRes.error) {
-			throw new Error("Failed to add concept");
+			toast.error("Failed to add concept");
+			return;
 		}
 
 		setInputData({
@@ -31,6 +38,8 @@ export default function ConceptAddForm() {
 			subcategory: "",
 			comments: ""
 		});
+
+		toast.success("Concept added successfully");
 	}
 
 	return (
