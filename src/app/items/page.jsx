@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Paginator from "@/components/paginator.jsx";
 import ViewOptions from "@/components/view-options.jsx";
+import {getItems} from "@/db/items.js";
 import ItemAddForm from "./item-add-form.jsx";
 import ItemListItem from "./item-list-item.jsx";
 
@@ -11,22 +12,18 @@ const sorts = [
 	{name: "Oldest", value: "createdAtAsc"}
 ];
 
-async function getItems({sort = "createdAtDesc", limit = 25}) {
-	const res = await fetch(`http://localhost:3000/api/items?sort=${sort}&limit=${limit}`);
-	if (!res.ok) {
-		throw new Error("Failed to fetch items");
-	}
-	return res.json();
-}
-
 export default async function Items({searchParams}) {
 	const {sort, limit} = await searchParams;
 
 	const parsedLimit = limit && parseInt(limit);
 
-	const res = await getItems({sort, limit: parsedLimit});
-	const items = res.results;
-	const count = res.count;
+	const dbRes = await getItems({sort, limit: parsedLimit});
+	if (dbRes.error) {
+		throw new Error("Failed to fetch items");
+	}
+
+	const items = dbRes.data.results;
+	const count = dbRes.data.count;
 
 	return (
 		<>

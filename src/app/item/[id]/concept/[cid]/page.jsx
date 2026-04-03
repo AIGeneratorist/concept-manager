@@ -1,20 +1,17 @@
 import Link from "next/link";
-
-async function getICAssociationRow(itemId, conceptId) {
-	const res = await fetch(`http://localhost:3000/api/items/${itemId}/concepts/${conceptId}`);
-	if (!res.ok) {
-		throw new Error("Failed to fetch items-concepts association row");
-	}
-	return res.json();
-}
+import {getICAssociationRow} from "@/db/items-concepts.js";
 
 export default async function ICAssociationRowView({params}) {
 	const {id, cid} = await params;
 
-	const res = await getICAssociationRow(id, cid);
-	const associationRow = res.association;
-	const item = res.item;
-	const concept = res.concept;
+	const dbRes = await getICAssociationRow(id, cid);
+	if (dbRes.error) {
+		throw new Error("Failed to fetch items-concepts association row");
+	}
+
+	const associationRow = dbRes.data.association;
+	const item = dbRes.data.item;
+	const concept = dbRes.data.concept;
 
 	return (
 		<>

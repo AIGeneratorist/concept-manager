@@ -1,20 +1,21 @@
 import Link from "next/link";
+import {getConcept} from "@/db/concepts.js";
 import ItemListItem from "../../items/item-list-item.jsx";
 import ConceptDeleteContainer from "./concept-delete-container.jsx";
 import ConceptEditContainer from "./concept-edit-container.jsx";
 import ICAssociationItemAddForm from "./ic-association-item-add-form.jsx";
 
-async function getConcept(id) {
-	const res = await fetch(`http://localhost:3000/api/concepts/${id}`);
-	if (!res.ok) {
-		throw new Error("Failed to fetch concept");
-	}
-	return res.json();
-}
-
 export default async function ConceptView({params}) {
 	const {id} = await params;
-	const concept = await getConcept(id);
+
+	const dbRes = await getConcept(id);
+	if (dbRes.error) {
+		throw new Error("Failed to fetch concept");
+	}
+
+	// The DB object cannot be sent directly to the client, so transforming is required
+	const concept = dbRes.data.toJSON();
+
 	return (
 		<>
 			<div><Link href="/">&larr; Back</Link></div>

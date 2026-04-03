@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import {updateConcept} from "@/db/concepts.js";
 
 export default function ConceptEditForm({concept}) {
 	const [inputData, setInputData] = useState({
@@ -13,20 +14,14 @@ export default function ConceptEditForm({concept}) {
 	async function handleSubmit(ev) {
 		ev.preventDefault();
 
-		const res = await fetch(`http://localhost:3000/api/concepts/${concept.conceptId}`, {
-			method: "PATCH",
-			headers: {
-				"Content-Type": "application/json"
-			},
-			body: JSON.stringify({
-				...inputData,
-				category: inputData.category || null,
-				subcategory: inputData.subcategory || null,
-				comments: inputData.comments || null
-			})
+		const dbRes = await updateConcept(concept.conceptId, {
+			...inputData,
+			category: inputData.category || null,
+			subcategory: inputData.subcategory || null,
+			comments: inputData.comments || null
 		});
 
-		if (!res.ok) {
+		if (dbRes.error) {
 			throw new Error("Failed to edit concept");
 		}
 	}

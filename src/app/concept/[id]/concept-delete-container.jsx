@@ -2,14 +2,15 @@
 
 import {useRouter} from "next/navigation";
 import {useState} from "react";
+import {deleteConcept} from "@/db/concepts.js";
 
 export default function ConceptDeleteContainer({conceptId}) {
 	const [isOpen, setOpen] = useState(false);
 	const router = useRouter();
 
 	async function handleDelete() {
-		const res = await fetch(`http://localhost:3000/api/concepts/${conceptId}`, {method: "DELETE"});
-		if (!res.ok) {
+		const dbRes = await deleteConcept(conceptId);
+		if (dbRes.error) {
 			throw new Error("Failed to delete concept");
 		}
 

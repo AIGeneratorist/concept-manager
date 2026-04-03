@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Paginator from "@/components/paginator.jsx";
 import ViewOptions from "@/components/view-options.jsx";
+import {getAuthors} from "@/db/authors.js";
 import AuthorAddForm from "./author-add-form.jsx";
 import AuthorListItem from "./author-list-item.jsx";
 
@@ -11,22 +12,18 @@ const sorts = [
 	{name: "Oldest", value: "createdAtAsc"}
 ];
 
-async function getAuthors({sort = "createdAtDesc", limit = 25}) {
-	const res = await fetch(`http://localhost:3000/api/authors?sort=${sort}&limit=${limit}`);
-	if (!res.ok) {
-		throw new Error("Failed to fetch authors");
-	}
-	return res.json();
-}
-
 export default async function Authors({searchParams}) {
 	const {sort, limit} = await searchParams;
 
 	const parsedLimit = limit && parseInt(limit);
 
-	const res = await getAuthors({sort, limit: parsedLimit});
-	const authors = res.results;
-	const count = res.count;
+	const dbRes = await getAuthors({sort, limit: parsedLimit});
+	if (dbRes.error) {
+		throw new Error("Failed to fetch authors");
+	}
+
+	const authors = dbRes.data.results;
+	const count = dbRes.data.count;
 
 	return (
 		<>

@@ -1,33 +1,23 @@
-import {Authors, Items} from "@/db/db.js";
-import {errorToResponse, parseQueryParams} from "@/utils/utils.js";
+import {addItem, getItems} from "@/db/items.js";
+import {dbResultToResponse} from "@/utils/utils.js";
 
 export const GET = async req => {
-	const parseRes = parseQueryParams(req, Items);
-	if (parseRes.error) {
-		return Response.json(parseRes, {status: 400});
-	}
-
-	try {
-		const {rows, count} = await Items.findAndCountAll({
-			...parseRes.data,
-			include: Authors
-		});
-		return Response.json({results: rows, count});
-	} catch (err) {
-		return errorToResponse(err);
-	}
+	const dbRes = await getItems({
+		page: req.nextUrl.searchParams.get("page"),
+		limit: req.nextUrl.searchParams.get("limit"),
+		sort: req.nextUrl.searchParams.get("sort")
+	});
+	return dbResultToResponse(dbRes);
 };
 
 export const POST = async req => {
+	let body;
 	try {
-		const body = await req.json();
-		if (!body.name && body.name !== undefined) {
-			return Response.json({error: "Missing name"}, {status: 400});
-		}
-
-		const item = await Items.create(body);
-		return Response.json(item);
+		body = await req.json();
 	} catch (err) {
-		return errorToResponse(err);
+		return Response.json({error: `Invalid request body: ${err}`}, {status: 400});
 	}
+
+	const dbRes = await addItem(body);
+	return dbResultToResponse(dbRes);
 };

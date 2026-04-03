@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import {addConceptFromClient} from "@/db/concepts.js";
 
 export default function ConceptAddForm() {
 	const [inputData, setInputData] = useState({
@@ -13,20 +14,14 @@ export default function ConceptAddForm() {
 	async function handleSubmit(ev) {
 		ev.preventDefault();
 
-		const res = await fetch("http://localhost:3000/api/concepts", {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json"
-			},
-			body: JSON.stringify({
-				...inputData,
-				category: inputData.category || null,
-				subcategory: inputData.subcategory || null,
-				comments: inputData.comments || null
-			})
+		const dbRes = await addConceptFromClient({
+			...inputData,
+			category: inputData.category || null,
+			subcategory: inputData.subcategory || null,
+			comments: inputData.comments || null
 		});
 
-		if (!res.ok) {
+		if (dbRes.error) {
 			throw new Error("Failed to add concept");
 		}
 

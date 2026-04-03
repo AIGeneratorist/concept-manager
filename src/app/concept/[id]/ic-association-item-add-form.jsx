@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import {getOrAddICAssociationRowFromClient} from "@/db/items-concepts.js";
 import {getDateInputValue} from "@/utils/client-utils.js";
 
 export default function ICAssociationItemAddForm({conceptId}) {
@@ -14,19 +15,13 @@ export default function ICAssociationItemAddForm({conceptId}) {
 	async function handleSubmit(ev) {
 		ev.preventDefault();
 
-		const res = await fetch(`http://localhost:3000/api/items/${inputData.itemId}/concepts/${conceptId}`, {
-			method: "PUT",
-			headers: {
-				"Content-Type": "application/json"
-			},
-			body: JSON.stringify({
-				value: inputData.value || null,
-				verifiedAt: inputData.verifiedAt || null,
-				comments: inputData.comments || null
-			})
+		const dbRes = await getOrAddICAssociationRowFromClient(inputData.itemId, conceptId, {
+			value: inputData.value || null,
+			verifiedAt: inputData.verifiedAt || null,
+			comments: inputData.comments || null
 		});
 
-		if (!res.ok) {
+		if (dbRes.error) {
 			throw new Error("Failed to add items-concepts association row");
 		}
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Paginator from "@/components/paginator.jsx";
 import SearchBox from "@/components/search-box.jsx";
 import ViewOptions from "@/components/view-options.jsx";
+import {searchConcepts} from "@/db/concepts.js";
 import ConceptListItem from "../../concept-list-item.jsx";
 
 const sorts = [
@@ -11,15 +12,6 @@ const sorts = [
 	{name: "Oldest", value: "createdAtAsc"}
 ];
 
-async function searchConcepts(query, {sort = "createdAtDesc", limit = 25}) {
-	const res = await fetch(`http://localhost:3000/api/concepts/search/${encodeURIComponent(query)}` +
-		`?sort=${sort}&limit=${limit}`);
-	if (!res.ok) {
-		throw new Error("Failed to search concepts");
-	}
-	return res.json();
-}
-
 export default async function ConceptSearch({params, searchParams}) {
 	const {query} = await params;
 	const {sort, limit} = await searchParams;
@@ -28,9 +20,13 @@ export default async function ConceptSearch({params, searchParams}) {
 	const parsedLimit = limit && parseInt(limit);
 	const prefix = `/search/${query}`;
 
-	const res = await searchConcepts(parsedQuery, {sort, limit: parsedLimit});
-	const concepts = res.results;
-	const count = res.count;
+	const dbRes = await searchConcepts(parsedQuery, {sort, limit: parsedLimit});
+	if (dbRes.error) {
+		throw new Error("Failed to search concepts");
+	}
+
+	const concepts = dbRes.data.results;
+	const count = dbRes.data.count;
 
 	return (
 		<>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Paginator from "@/components/paginator.jsx";
 import SearchBox from "@/components/search-box.jsx";
 import ViewOptions from "@/components/view-options.jsx";
+import {getConcepts} from "@/db/concepts.js";
 import ConceptAddForm from "./concept-add-form.jsx";
 import ConceptListItem from "./concept-list-item.jsx";
 
@@ -12,22 +13,18 @@ const sorts = [
 	{name: "Oldest", value: "createdAtAsc"}
 ];
 
-async function getConcepts({sort = "createdAtDesc", limit = 25}) {
-	const res = await fetch(`http://localhost:3000/api/concepts?sort=${sort}&limit=${limit}`);
-	if (!res.ok) {
-		throw new Error("Failed to fetch concepts");
-	}
-	return res.json();
-}
-
 export default async function Home({searchParams}) {
 	const {sort, limit} = await searchParams;
 
 	const parsedLimit = limit && parseInt(limit);
 
-	const res = await getConcepts({sort, limit: parsedLimit});
-	const concepts = res.results;
-	const count = res.count;
+	const dbRes = await getConcepts({sort, limit: parsedLimit});
+	if (dbRes.error) {
+		throw new Error("Failed to fetch concepts");
+	}
+
+	const concepts = dbRes.data.results;
+	const count = dbRes.data.count;
 
 	return (
 		<>

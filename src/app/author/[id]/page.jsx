@@ -1,17 +1,17 @@
 import Link from "next/link";
+import {getAuthor} from "@/db/authors.js";
 import ItemListItem from "../../items/item-list-item.jsx";
-
-async function getAuthor(id) {
-	const res = await fetch(`http://localhost:3000/api/authors/${id}`);
-	if (!res.ok) {
-		throw new Error("Failed to fetch author");
-	}
-	return res.json();
-}
 
 export default async function AuthorView({params}) {
 	const {id} = await params;
-	const author = await getAuthor(id);
+
+	const dbRes = await getAuthor(id);
+	if (dbRes.error) {
+		throw new Error("Failed to fetch author");
+	}
+
+	const author = dbRes.data;
+
 	return (
 		<>
 			<div><Link href="/authors">&larr; Back</Link></div>

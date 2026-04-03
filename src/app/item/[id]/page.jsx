@@ -1,18 +1,18 @@
 import Link from "next/link";
+import {getItem} from "@/db/items.js";
 import ConceptListItem from "../../concept-list-item.jsx";
 import ICAssociationConceptAddForm from "./ic-association-concept-add-form.jsx";
 
-async function getItem(id) {
-	const res = await fetch(`http://localhost:3000/api/items/${id}`);
-	if (!res.ok) {
-		throw new Error("Failed to fetch item");
-	}
-	return res.json();
-}
-
 export default async function ItemView({params}) {
 	const {id} = await params;
-	const item = await getItem(id);
+
+	const dbRes = await getItem(id);
+	if (dbRes.error) {
+		throw new Error("Failed to fetch item");
+	}
+
+	const item = dbRes.data;
+
 	return (
 		<>
 			<div><Link href="/items">&larr; Back</Link></div>

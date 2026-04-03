@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import {addAuthorFromClient} from "@/db/authors.js";
 
 export default function AuthorAddForm() {
 	const [inputData, setInputData] = useState({
@@ -11,18 +12,12 @@ export default function AuthorAddForm() {
 	async function handleSubmit(ev) {
 		ev.preventDefault();
 
-		const res = await fetch("http://localhost:3000/api/authors", {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json"
-			},
-			body: JSON.stringify({
-				...inputData,
-				comments: inputData.comments || null
-			})
+		const dbRes = await addAuthorFromClient({
+			...inputData,
+			comments: inputData.comments || null
 		});
 
-		if (!res.ok) {
+		if (dbRes.error) {
 			throw new Error("Failed to add author");
 		}
 

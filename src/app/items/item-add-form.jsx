@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import {addItemFromClient} from "@/db/items.js";
 
 export default function ItemAddForm() {
 	const [inputData, setInputData] = useState({
@@ -12,19 +13,13 @@ export default function ItemAddForm() {
 	async function handleSubmit(ev) {
 		ev.preventDefault();
 
-		const res = await fetch("http://localhost:3000/api/items", {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json"
-			},
-			body: JSON.stringify({
-				...inputData,
-				authorId: inputData.authorId ? parseInt(inputData.authorId) : null,
-				comments: inputData.comments || null
-			})
+		const dbRes = await addItemFromClient({
+			...inputData,
+			authorId: inputData.authorId ? parseInt(inputData.authorId) : null,
+			comments: inputData.comments || null
 		});
 
-		if (!res.ok) {
+		if (dbRes.error) {
 			throw new Error("Failed to add item");
 		}
 
