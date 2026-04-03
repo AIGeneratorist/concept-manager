@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ErrorFallback from "@/components/error-fallback.jsx";
 import Paginator from "@/components/paginator.jsx";
 import SearchBox from "@/components/search-box.jsx";
 import ViewOptions from "@/components/view-options.jsx";
@@ -25,12 +26,23 @@ export default async function ConceptSearch({params, searchParams}) {
 	const prefix = `/search/${query}`;
 
 	const dbRes = await searchConcepts(parsedQuery, {sort, limit: parsedLimit});
+	let dbOutput;
 	if (dbRes.error) {
-		throw new Error("Failed to search concepts");
+		dbOutput = <ErrorFallback message="Failed to search concepts" />;
+	} else {
+		const concepts = dbRes.data.results;
+		const count = dbRes.data.count;
+		dbOutput = (
+			<>
+				<ul className="concept-list">
+					{concepts.map(concept => (
+						<ConceptListItem concept={concept} key={concept.conceptId} />
+					))}
+				</ul>
+				<Paginator count={count} limit={parsedLimit} prefix={prefix} />
+			</>
+		);
 	}
-
-	const concepts = dbRes.data.results;
-	const count = dbRes.data.count;
 
 	return (
 		<>
@@ -39,12 +51,7 @@ export default async function ConceptSearch({params, searchParams}) {
 			<h1>Search: {parsedQuery}</h1>
 			<SearchBox query={parsedQuery} />
 
-			<ul className="concept-list">
-				{concepts.map(concept => (
-					<ConceptListItem concept={concept} key={concept.conceptId} />
-				))}
-			</ul>
-			<Paginator count={count} limit={parsedLimit} prefix={prefix} />
+			{dbOutput}
 
 			<h2>View Options</h2>
 			<ViewOptions sorts={sorts} sort={sort} limit={parsedLimit} prefix={prefix} />

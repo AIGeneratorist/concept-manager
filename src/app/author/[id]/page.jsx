@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ErrorFallback from "@/components/error-fallback.jsx";
 import {getAuthor} from "@/db/authors.js";
 import ItemListItem from "../../items/item-list-item.jsx";
 
@@ -7,7 +8,13 @@ export default async function AuthorView({params}) {
 
 	const dbRes = await getAuthor(id);
 	if (dbRes.error) {
-		throw new Error("Failed to fetch author");
+		return (
+			<>
+				<div><Link href="/authors">&larr; Back</Link></div>
+				<h1>View Author</h1>
+				<ErrorFallback message="Failed to fetch author" />
+			</>
+		);
 	}
 
 	const author = dbRes.data;

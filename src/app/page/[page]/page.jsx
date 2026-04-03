@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ErrorFallback from "@/components/error-fallback.jsx";
 import Paginator from "@/components/paginator.jsx";
 import SearchBox from "@/components/search-box.jsx";
 import ViewOptions from "@/components/view-options.jsx";
@@ -25,12 +26,23 @@ export default async function ConceptsPageView({params, searchParams}) {
 	const parsedLimit = limit && parseInt(limit);
 
 	const dbRes = await getConcepts({page: parsedPage, sort, limit: parsedLimit});
+	let dbOutput;
 	if (dbRes.error) {
-		throw new Error("Failed to fetch concepts");
+		dbOutput = <ErrorFallback message="Failed to fetch concepts" />;
+	} else {
+		const concepts = dbRes.data.results;
+		const count = dbRes.data.count;
+		dbOutput = (
+			<>
+				<ul className="concept-list">
+					{concepts.map(concept => (
+						<ConceptListItem concept={concept} key={concept.conceptId} />
+					))}
+				</ul>
+				<Paginator page={parsedPage} count={count} limit={parsedLimit} prefix="/" />
+			</>
+		);
 	}
-
-	const concepts = dbRes.data.results;
-	const count = dbRes.data.count;
 
 	return (
 		<>
@@ -42,12 +54,7 @@ export default async function ConceptsPageView({params, searchParams}) {
 				items <Link href="/items">here</Link>.
 			</p>
 
-			<ul className="concept-list">
-				{concepts.map(concept => (
-					<ConceptListItem concept={concept} key={concept.conceptId} />
-				))}
-			</ul>
-			<Paginator page={parsedPage} count={count} limit={parsedLimit} prefix="/" />
+			{dbOutput}
 
 			<h2>View Options</h2>
 			<ViewOptions sorts={sorts} sort={sort} limit={parsedLimit} prefix="/" />

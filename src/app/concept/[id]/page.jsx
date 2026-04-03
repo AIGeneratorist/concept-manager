@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ErrorFallback from "@/components/error-fallback.jsx";
 import {getConcept} from "@/db/concepts.js";
 import ItemListItem from "../../items/item-list-item.jsx";
 import ConceptDeleteContainer from "./concept-delete-container.jsx";
@@ -10,7 +11,13 @@ export default async function ConceptView({params}) {
 
 	const dbRes = await getConcept(id);
 	if (dbRes.error) {
-		throw new Error("Failed to fetch concept");
+		return (
+			<>
+				<div><Link href="/">&larr; Back</Link></div>
+				<h1>View Concept</h1>
+				<ErrorFallback message="Failed to fetch concept" />
+			</>
+		);
 	}
 
 	// The DB object cannot be sent directly to the client, so transforming is required

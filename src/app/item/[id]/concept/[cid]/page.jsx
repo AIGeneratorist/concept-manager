@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ErrorFallback from "@/components/error-fallback.jsx";
 import {getICAssociationRow} from "@/db/items-concepts.js";
 
 export default async function ICAssociationRowView({params}) {
@@ -6,7 +7,13 @@ export default async function ICAssociationRowView({params}) {
 
 	const dbRes = await getICAssociationRow(id, cid);
 	if (dbRes.error) {
-		throw new Error("Failed to fetch items-concepts association row");
+		return (
+			<>
+				<div><Link href={`/item/${id}`}>&larr; Back</Link></div>
+				<h1>View Association Row</h1>
+				<ErrorFallback message="Failed to fetch items-concepts association row" />
+			</>
+		);
 	}
 
 	const associationRow = dbRes.data.association;

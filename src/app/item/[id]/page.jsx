@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ErrorFallback from "@/components/error-fallback.jsx";
 import {getItem} from "@/db/items.js";
 import ConceptListItem from "../../concept-list-item.jsx";
 import ICAssociationConceptAddForm from "./ic-association-concept-add-form.jsx";
@@ -8,7 +9,13 @@ export default async function ItemView({params}) {
 
 	const dbRes = await getItem(id);
 	if (dbRes.error) {
-		throw new Error("Failed to fetch item");
+		return (
+			<>
+				<div><Link href="/items">&larr; Back</Link></div>
+				<h1>View Item</h1>
+				<ErrorFallback message="Failed to fetch item" />
+			</>
+		);
 	}
 
 	const item = dbRes.data;

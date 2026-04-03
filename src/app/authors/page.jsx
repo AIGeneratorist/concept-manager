@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ErrorFallback from "@/components/error-fallback.jsx";
 import Paginator from "@/components/paginator.jsx";
 import ViewOptions from "@/components/view-options.jsx";
 import {getAuthors} from "@/db/authors.js";
@@ -18,24 +19,30 @@ export default async function Authors({searchParams}) {
 	const parsedLimit = limit && parseInt(limit);
 
 	const dbRes = await getAuthors({sort, limit: parsedLimit});
+	let dbOutput;
 	if (dbRes.error) {
-		throw new Error("Failed to fetch authors");
+		dbOutput = <ErrorFallback message="Failed to fetch authors" />;
+	} else {
+		const authors = dbRes.data.results;
+		const count = dbRes.data.count;
+		dbOutput = (
+			<>
+				<ul className="author-list">
+					{authors.map(author => (
+						<AuthorListItem author={author} key={author.authorId} />
+					))}
+				</ul>
+				<Paginator count={count} limit={parsedLimit} prefix="/authors" />
+			</>
+		);
 	}
-
-	const authors = dbRes.data.results;
-	const count = dbRes.data.count;
 
 	return (
 		<>
 			<div><Link href="/">&larr; Back</Link></div>
 
 			<h1>Authors</h1>
-			<ul className="author-list">
-				{authors.map(author => (
-					<AuthorListItem author={author} key={author.authorId} />
-				))}
-			</ul>
-			<Paginator count={count} limit={parsedLimit} prefix="/authors" />
+			{dbOutput}
 
 			<h2>View Options</h2>
 			<ViewOptions sorts={sorts} sort={sort} limit={parsedLimit} prefix="/authors" />
