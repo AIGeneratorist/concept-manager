@@ -9,7 +9,11 @@ const sorts = [
 	{name: "Name (A-Z)", value: "nameAsc"},
 	{name: "Name (Z-A)", value: "nameDesc"},
 	{name: "Newest", value: "createdAtDesc"},
-	{name: "Oldest", value: "createdAtAsc"}
+	{name: "Oldest", value: "createdAtAsc"},
+	{name: "Category (A-Z)", value: "categoryAsc"},
+	{name: "Category (Z-A)", value: "categoryDesc"},
+	{name: "Subcategory (A-Z)", value: "subcategoryAsc"},
+	{name: "Subcategory (Z-A)", value: "subcategoryDesc"}
 ];
 
 export default async function ConceptSearchPageView({params, searchParams}) {
