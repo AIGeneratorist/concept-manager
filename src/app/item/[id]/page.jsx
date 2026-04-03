@@ -13,7 +13,7 @@ export default async function ItemView({params}) {
 			<>
 				<div><Link href="/items">&larr; Back</Link></div>
 				<h1>View Item</h1>
-				<ErrorFallback message="Failed to fetch item" />
+				<ErrorFallback message={`Failed to fetch item: ${dbRes.error}`} />
 			</>
 		);
 	}

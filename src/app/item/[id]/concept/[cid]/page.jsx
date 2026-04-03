@@ -11,7 +11,7 @@ export default async function ICAssociationRowView({params}) {
 			<>
 				<div><Link href={`/item/${id}`}>&larr; Back</Link></div>
 				<h1>View Association Row</h1>
-				<ErrorFallback message="Failed to fetch items-concepts association row" />
+				<ErrorFallback message={`Failed to fetch items-concepts association row: ${dbRes.error}`} />
 			</>
 		);
 	}

@@ -23,7 +23,7 @@ export default async function ItemsPageView({params, searchParams}) {
 	const dbRes = await getItems({page: parsedPage, sort, limit: parsedLimit});
 	let dbOutput;
 	if (dbRes.error) {
-		dbOutput = <ErrorFallback message="Failed to fetch items" />;
+		dbOutput = <ErrorFallback message={`Failed to fetch items: ${dbRes.error}`} />;
 	} else {
 		const items = dbRes.data.results;
 		const count = dbRes.data.count;

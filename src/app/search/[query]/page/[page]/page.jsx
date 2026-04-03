@@ -29,7 +29,7 @@ export default async function ConceptSearchPageView({params, searchParams}) {
 	const dbRes = await searchConcepts(parsedQuery, {page: parsedPage, sort, limit: parsedLimit});
 	let dbOutput;
 	if (dbRes.error) {
-		dbOutput = <ErrorFallback message="Failed to search concepts" />;
+		dbOutput = <ErrorFallback message={`Failed to search concepts: ${dbRes.error}`} />;
 	} else {
 		const concepts = dbRes.data.results;
 		const count = dbRes.data.count;

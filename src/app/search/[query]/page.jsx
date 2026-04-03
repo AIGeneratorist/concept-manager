@@ -28,7 +28,7 @@ export default async function ConceptSearch({params, searchParams}) {
 	const dbRes = await searchConcepts(parsedQuery, {sort, limit: parsedLimit});
 	let dbOutput;
 	if (dbRes.error) {
-		dbOutput = <ErrorFallback message="Failed to search concepts" />;
+		dbOutput = <ErrorFallback message={`Failed to search concepts: ${dbRes.error}`} />;
 	} else {
 		const concepts = dbRes.data.results;
 		const count = dbRes.data.count;

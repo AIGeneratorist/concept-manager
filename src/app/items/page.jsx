@@ -21,7 +21,7 @@ export default async function Items({searchParams}) {
 	const dbRes = await getItems({sort, limit: parsedLimit});
 	let dbOutput;
 	if (dbRes.error) {
-		dbOutput = <ErrorFallback message="Failed to fetch items" />;
+		dbOutput = <ErrorFallback message={`Failed to fetch items: ${dbRes.error}`} />;
 	} else {
 		const items = dbRes.data.results;
 		const count = dbRes.data.count;

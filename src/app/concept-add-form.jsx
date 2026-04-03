@@ -28,7 +28,7 @@ export default function ConceptAddForm() {
 		});
 
 		if (dbRes.error) {
-			toast.error("Failed to add concept");
+			toast.error(`Failed to add concept: ${dbRes.error}`);
 			return;
 		}
 

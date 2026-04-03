@@ -15,7 +15,7 @@ export default async function ConceptView({params}) {
 			<>
 				<div><Link href="/">&larr; Back</Link></div>
 				<h1>View Concept</h1>
-				<ErrorFallback message="Failed to fetch concept" />
+				<ErrorFallback message={`Failed to fetch concept: ${dbRes.error}`} />
 			</>
 		);
 	}

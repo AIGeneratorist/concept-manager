@@ -28,7 +28,7 @@ export default function ICAssociationConceptAddForm({itemId}) {
 		});
 
 		if (dbRes.error) {
-			toast.error("Failed to add items-concepts association row");
+			toast.error(`Failed to add items-concepts association row: ${dbRes.error}`);
 			return;
 		}
 

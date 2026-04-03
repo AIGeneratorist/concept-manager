@@ -26,7 +26,7 @@ export default async function Home({searchParams}) {
 	const dbRes = await getConcepts({sort, limit: parsedLimit});
 	let dbOutput;
 	if (dbRes.error) {
-		dbOutput = <ErrorFallback message="Failed to fetch concepts" />;
+		dbOutput = <ErrorFallback message={`Failed to fetch concepts: ${dbRes.error}`} />;
 	} else {
 		const concepts = dbRes.data.results;
 		const count = dbRes.data.count;

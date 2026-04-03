@@ -12,7 +12,7 @@ export default function ConceptDeleteContainer({conceptId}) {
 	async function handleDelete() {
 		const dbRes = await deleteConcept(conceptId);
 		if (dbRes.error) {
-			toast.error("Failed to delete concept");
+			toast.error(`Failed to delete concept: ${dbRes.error}`);
 		} else {
 			router.back();
 		}

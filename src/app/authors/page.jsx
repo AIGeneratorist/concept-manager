@@ -21,7 +21,7 @@ export default async function Authors({searchParams}) {
 	const dbRes = await getAuthors({sort, limit: parsedLimit});
 	let dbOutput;
 	if (dbRes.error) {
-		dbOutput = <ErrorFallback message="Failed to fetch authors" />;
+		dbOutput = <ErrorFallback message={`Failed to fetch authors: ${dbRes.error}`} />;
 	} else {
 		const authors = dbRes.data.results;
 		const count = dbRes.data.count;

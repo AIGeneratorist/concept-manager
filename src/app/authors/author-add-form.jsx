@@ -24,7 +24,7 @@ export default function AuthorAddForm() {
 		});
 
 		if (dbRes.error) {
-			toast.error("Failed to add author");
+			toast.error(`Failed to add author: ${dbRes.error}`);
 			return;
 		}
 

@@ -12,7 +12,7 @@ export default async function AuthorView({params}) {
 			<>
 				<div><Link href="/authors">&larr; Back</Link></div>
 				<h1>View Author</h1>
-				<ErrorFallback message="Failed to fetch author" />
+				<ErrorFallback message={`Failed to fetch author: ${dbRes.error}`} />
 			</>
 		);
 	}

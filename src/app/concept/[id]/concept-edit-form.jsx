@@ -28,7 +28,7 @@ export default function ConceptEditForm({concept}) {
 		});
 
 		if (dbRes.error) {
-			toast.error("Failed to edit concept");
+			toast.error(`Failed to edit concept: ${dbRes.error}`);
 		} else {
 			toast.success("Concept edited successfully");
 		}

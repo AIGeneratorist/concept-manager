@@ -26,7 +26,7 @@ export default function ItemAddForm() {
 		});
 
 		if (dbRes.error) {
-			toast.error("Failed to add item");
+			toast.error(`Failed to add item: ${dbRes.error}`);
 			return;
 		}
 
