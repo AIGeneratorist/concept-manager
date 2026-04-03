@@ -19,8 +19,14 @@ export default async function ICAssociationRowView({params}) {
 
 			<h1>View Association Row</h1>
 
-			<p>Item: {item.name}</p>
-			<p>Concept: {concept.name}</p>
+			<p>
+				Item:{" "}
+				<Link href={`/item/${item.itemId}`}>{item.name}</Link>
+			</p>
+			<p>
+				Concept:{" "}
+				<Link href={`/concept/${concept.conceptId}`}>{concept.name}</Link>
+			</p>
 			<p>Value: {associationRow.value || <i>No value</i>}</p>
 			<p>
 				Verified Date:{" "}
