@@ -2,6 +2,7 @@ import Link from "next/link";
 import ErrorFallback from "@/components/error-fallback.jsx";
 import {getAuthor} from "@/db/authors.js";
 import ItemListItem from "../../items/item-list-item.jsx";
+import AuthorDeleteContainer from "./author-delete-container.jsx";
 
 export default async function AuthorView({params}) {
 	const {id} = await params;
@@ -36,6 +37,9 @@ export default async function AuthorView({params}) {
 					<ItemListItem item={item} author={author} key={item.itemId} />
 				))}
 			</ul>
+
+			<h2>Manage Author</h2>
+			<AuthorDeleteContainer authorId={author.authorId} />
 		</>
 	);
 }
