@@ -3,6 +3,7 @@ import ErrorFallback from "@/components/error-fallback.jsx";
 import {getAuthor} from "@/db/authors.js";
 import ItemListItem from "../../items/item-list-item.jsx";
 import AuthorDeleteContainer from "./author-delete-container.jsx";
+import AuthorEditContainer from "./author-edit-container.jsx";
 
 export default async function AuthorView({params}) {
 	const {id} = await params;
@@ -18,7 +19,8 @@ export default async function AuthorView({params}) {
 		);
 	}
 
-	const author = dbRes.data;
+	// The DB object cannot be sent directly to the client, so transforming is required
+	const author = dbRes.data.toJSON();
 
 	return (
 		<>
@@ -39,6 +41,7 @@ export default async function AuthorView({params}) {
 			</ul>
 
 			<h2>Manage Author</h2>
+			<AuthorEditContainer author={author} /><br />
 			<AuthorDeleteContainer authorId={author.authorId} />
 		</>
 	);
