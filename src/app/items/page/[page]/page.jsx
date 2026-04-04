@@ -9,6 +9,8 @@ import ItemListItem from "../../item-list-item.jsx";
 const sorts = [
 	{name: "Name (A-Z)", value: "nameAsc"},
 	{name: "Name (Z-A)", value: "nameDesc"},
+	{name: "Author (A-Z)", value: "authorAsc"},
+	{name: "Author (Z-A)", value: "authorDesc"},
 	{name: "Newest", value: "createdAtDesc"},
 	{name: "Oldest", value: "createdAtAsc"}
 ];

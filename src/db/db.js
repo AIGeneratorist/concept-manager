@@ -102,4 +102,20 @@ Items.belongsTo(Authors, {foreignKey: "authorId", onDelete: "SET NULL"});
 Items.belongsToMany(Concepts, {through: ItemsConcepts, foreignKey: "itemId"});
 Concepts.belongsToMany(Items, {through: ItemsConcepts, foreignKey: "conceptId"});
 
+Items.specialSorts = [
+	{
+		name: "author",
+		getOptions(direction) {
+			return {
+				include: [
+					{model: Authors}
+				],
+				order: [
+					[Authors, "name", direction]
+				]
+			};
+		}
+	}
+];
+
 await sequelize.sync();
