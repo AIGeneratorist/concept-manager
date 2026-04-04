@@ -1,6 +1,6 @@
 "use server";
 
-import {Op} from "sequelize";
+import {fn, Op} from "sequelize";
 import {Authors, Concepts, Items} from "@/db/db.js";
 import {errorToDbResult, parseQueryParams, parseSearchQuery} from "@/utils/utils.js";
 
@@ -47,6 +47,21 @@ export async function getConcept(id) {
 
 		concept.items.sort((a, b) => b.itemId - a.itemId);
 
+		return {data: concept};
+	} catch (err) {
+		return errorToDbResult(err);
+	}
+}
+
+export async function getRandomConcept() {
+	try {
+		const concept = await Concepts.findOne({
+			order: [fn("RANDOM")],
+			include: Items
+		});
+		if (!concept) {
+			return {error: "No concepts found", status: 404};
+		}
 		return {data: concept};
 	} catch (err) {
 		return errorToDbResult(err);
@@ -127,6 +142,15 @@ export async function deleteConcept(id) {
 // Functions for client
 export async function addConceptFromClient(data) {
 	const dbRes = await addConcept(data);
+	if (dbRes.error) {
+		return dbRes;
+	}
+
+	return {data: dbRes.data.toJSON()};
+}
+
+export async function getRandomConceptFromClient() {
+	const dbRes = await getRandomConcept();
 	if (dbRes.error) {
 		return dbRes;
 	}
