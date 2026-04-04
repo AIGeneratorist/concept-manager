@@ -4,6 +4,7 @@ import {getItem} from "@/db/items.js";
 import ConceptListItem from "../../concept-list-item.jsx";
 import ICAssociationConceptAddForm from "./ic-association-concept-add-form.jsx";
 import ItemDeleteContainer from "./item-delete-container.jsx";
+import ItemEditContainer from "./item-edit-container.jsx";
 
 export default async function ItemView({params}) {
 	const {id} = await params;
@@ -19,7 +20,8 @@ export default async function ItemView({params}) {
 		);
 	}
 
-	const item = dbRes.data;
+	// The DB object cannot be sent directly to the client, so transforming is required
+	const item = dbRes.data.toJSON();
 
 	return (
 		<>
@@ -51,6 +53,7 @@ export default async function ItemView({params}) {
 			<ICAssociationConceptAddForm itemId={item.itemId} />
 
 			<h2>Manage Item</h2>
+			<ItemEditContainer item={item} /><br />
 			<ItemDeleteContainer itemId={item.itemId} />
 		</>
 	);
