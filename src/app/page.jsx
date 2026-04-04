@@ -1,4 +1,3 @@
-import Link from "next/link";
 import ErrorFallback from "@/components/error-fallback.jsx";
 import Paginator from "@/components/paginator.jsx";
 import SearchBox from "@/components/search-box.jsx";
@@ -46,11 +45,6 @@ export default async function Home({searchParams}) {
 		<>
 			<h1>Concept Manager</h1>
 			<SearchBox />
-
-			<p>
-				You can view authors <Link href="/authors">here</Link> and
-				items <Link href="/items">here</Link>.
-			</p>
 
 			{dbOutput}
 
