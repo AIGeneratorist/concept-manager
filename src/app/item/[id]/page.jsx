@@ -3,6 +3,7 @@ import ErrorFallback from "@/components/error-fallback.jsx";
 import {getItem} from "@/db/items.js";
 import ConceptListItem from "../../concept-list-item.jsx";
 import ICAssociationConceptAddForm from "./ic-association-concept-add-form.jsx";
+import ItemDeleteContainer from "./item-delete-container.jsx";
 
 export default async function ItemView({params}) {
 	const {id} = await params;
@@ -48,6 +49,9 @@ export default async function ItemView({params}) {
 
 			<h3>Add Concept</h3>
 			<ICAssociationConceptAddForm itemId={item.itemId} />
+
+			<h2>Manage Item</h2>
+			<ItemDeleteContainer itemId={item.itemId} />
 		</>
 	);
 }
