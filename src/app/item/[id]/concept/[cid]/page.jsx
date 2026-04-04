@@ -2,6 +2,7 @@ import Link from "next/link";
 import ErrorFallback from "@/components/error-fallback.jsx";
 import {getICAssociationRow} from "@/db/items-concepts.js";
 import ICAssociationRowDeleteContainer from "./ic-association-row-delete-container.jsx";
+import ICAssociationRowEditContainer from "./ic-association-row-edit-container.jsx";
 
 export default async function ICAssociationRowView({params}) {
 	const {id, cid} = await params;
@@ -17,7 +18,9 @@ export default async function ICAssociationRowView({params}) {
 		);
 	}
 
-	const associationRow = dbRes.data.association;
+	// The items-concepts association row DB object cannot be sent directly to the client, so transforming is required
+	const associationRow = dbRes.data.association.toJSON();
+
 	const item = dbRes.data.item;
 	const concept = dbRes.data.concept;
 
@@ -43,6 +46,7 @@ export default async function ICAssociationRowView({params}) {
 			<p>Comments: {associationRow.comments || <i>No comments</i>}</p>
 
 			<h2>Manage Association Row</h2>
+			<ICAssociationRowEditContainer associationRow={associationRow} /><br />
 			<ICAssociationRowDeleteContainer itemId={associationRow.itemId} conceptId={associationRow.conceptId} />
 		</>
 	);
