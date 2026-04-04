@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ErrorFallback from "@/components/error-fallback.jsx";
 import {getICAssociationRow} from "@/db/items-concepts.js";
+import ICAssociationRowDeleteContainer from "./ic-association-row-delete-container.jsx";
 
 export default async function ICAssociationRowView({params}) {
 	const {id, cid} = await params;
@@ -40,6 +41,9 @@ export default async function ICAssociationRowView({params}) {
 				{associationRow.verifiedAt ? new Date(associationRow.verifiedAt).toString() : <i>No verified date</i>}
 			</p>
 			<p>Comments: {associationRow.comments || <i>No comments</i>}</p>
+
+			<h2>Manage Association Row</h2>
+			<ICAssociationRowDeleteContainer itemId={associationRow.itemId} conceptId={associationRow.conceptId} />
 		</>
 	);
 }
